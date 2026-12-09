@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Author Essentials for AEM as a Cloud Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F6; --surface:#FFFFFF; --ink:#13202E; --muted:#4B5A69; --line:#D5DDE6;
+  --navy:#0F2740; --navy-ink:#FFFFFF; --accent:#0E7C86;
+  --teach:#1F4E79; --teach-bg:#EAF1F8;
+  --eg:#0B6F78; --eg-bg:#E3F4F5;
+  --demo:#5B3FA5; --demo-bg:#EFEAFA;
+  --ex:#A85500; --ex-bg:#FFF1DE;
+  --chk:#1B7048; --chk-bg:#E4F4EB;
+  --warn:#9B2C2C; --warn-bg:#FDECEC;
+  --code:#E7EDF3;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1621; --surface:#142130; --ink:#E8EEF4; --muted:#A5B5C4; --line:#2A3C4E;
+    --navy:#0A1B2D; --accent:#55C7D1;
+    --teach:#86B8EA; --teach-bg:#15283C;
+    --eg:#59CBD5; --eg-bg:#10303A;
+    --demo:#BDA9F4; --demo-bg:#241D3C;
+    --ex:#F2A94E; --ex-bg:#34260F;
+    --chk:#70D6A2; --chk-bg:#10311F;
+    --warn:#F59A9A; --warn-bg:#3A1717;
+    --code:#1E3042;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1621; --surface:#142130; --ink:#E8EEF4; --muted:#A5B5C4; --line:#2A3C4E;
+  --navy:#0A1B2D; --accent:#55C7D1;
+  --teach:#86B8EA; --teach-bg:#15283C;
+  --eg:#59CBD5; --eg-bg:#10303A;
+  --demo:#BDA9F4; --demo-bg:#241D3C;
+  --ex:#F2A94E; --ex-bg:#34260F;
+  --chk:#70D6A2; --chk-bg:#10311F;
+  --warn:#F59A9A; --warn-bg:#3A1717;
+  --code:#1E3042;
+  color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 14px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.62 "Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;z-index:10}
+.skip:focus{left:0}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700;margin-top:1.5em}
+p{margin:0 0 .9em;max-width:76ch}
+ul,ol{max-width:76ch;padding-left:1.25em;margin:0 0 .9em}
+li{margin-bottom:.3em}
+code{background:var(--code);padding:.08em .38em;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+strong{font-weight:600}
+
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);max-width:1300px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 14px 36px 20px;border-right:1px solid var(--line);font-size:.88rem}
+nav.toc .brand{font-weight:750;font-size:.98rem;margin:0 8px 14px;line-height:1.25}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li{margin:0}
+nav.toc a{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.3}
+nav.toc a:hover{background:var(--eg-bg)}
+nav.toc a span.t{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+nav.toc .gap{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+main{padding:28px clamp(16px,4vw,52px) 80px;min-width:0}
+
+/* Cover */
+.cover{background:var(--navy);color:#fff;border-radius:16px;padding:clamp(26px,5vw,56px);margin-bottom:26px}
+.cover .kicker{font-weight:600;font-size:.95rem;opacity:.85;margin-bottom:18px}
+.cover h1{font-size:clamp(2rem,5.2vw,3.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 .35em;max-width:18ch}
+.cover .sub{font-size:1.15rem;opacity:.92;max-width:52ch;margin-bottom:26px}
+.cover dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 22px;margin:0;border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+.cover dt{font-size:.8rem;opacity:.7;margin-bottom:2px}
+.cover dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.cover a{color:#9EE3EA}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);margin-bottom:24px}
+.panel h2{margin-bottom:.7em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.scroll{overflow-x:auto;margin:0 0 1.1em}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top;font-size:.93rem}
+th{background:var(--bg);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Agenda bar */
+.bar{display:flex;gap:3px;margin:6px 0 10px;height:46px}
+.bar a{flex:var(--m) 1 0;min-width:0;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;background:var(--c)}
+.bar a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.g1{--c:#1F4E79}.g2{--c:#0E7C86}.g3{--c:#5B3FA5}.g4{--c:#A85500}.g5{--c:#1B7048}.g6{--c:#6B7785}
+
+/* Module */
+section.module{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,34px);margin-bottom:24px}
+.mh{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.mnum{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
+.mh h2{margin:0 0 4px}
+.meta{margin:0;color:var(--muted);font-size:.9rem}
+.meta b{color:var(--ink)}
+.outcome{border-left:4px solid var(--navy);padding:4px 0 4px 14px;margin:0 0 1.1em;font-weight:500;max-width:76ch}
+[data-theme="dark"] .outcome{border-color:var(--accent)}
+
+.box{border-left:5px solid var(--bc);background:var(--bg2);border-radius:8px;padding:14px 18px 6px;margin:1.1em 0;break-inside:avoid}
+.box .tag{font-weight:700;color:var(--bc);margin-bottom:.45em;font-size:.98rem}
+.box .tag small{font-weight:500;color:var(--muted);margin-left:8px}
+.teach{--bc:var(--teach);--bg2:var(--teach-bg)}
+.eg{--bc:var(--eg);--bg2:var(--eg-bg)}
+.demo{--bc:var(--demo);--bg2:var(--demo-bg)}
+.ex{--bc:var(--ex);--bg2:var(--ex-bg)}
+.chk{--bc:var(--chk);--bg2:var(--chk-bg)}
+.warn{--bc:var(--warn);--bg2:var(--warn-bg)}
+.ref{--bc:var(--muted);--bg2:var(--bg);padding-bottom:8px}
+.ref ul{margin:0 0 .5em}
+.ref a{overflow-wrap:anywhere}
+.ref .src{color:var(--muted);font-size:.88em}
+.box ol.steps{list-style:none;counter-reset:s;padding-left:0}
+.box ol.steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:.55em}
+.box ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--bc);color:#fff;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+:root[data-theme="dark"] .box ol.steps li::before{color:#0b1520}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .box ol.steps li::before{color:#0b1520}}
+.done{background:rgba(255,255,255,.55);border-radius:6px;padding:7px 11px;margin:.3em 0 .9em;font-size:.93rem}
+:root[data-theme="dark"] .done{background:rgba(0,0,0,.25)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .done{background:rgba(0,0,0,.25)}}
+.say{font-style:italic;color:var(--muted);margin:.2em 0 .9em}
+.checklist{list-style:none;padding-left:0}
+.checklist li{position:relative;padding-left:28px}
+.checklist li::before{content:"";position:absolute;left:2px;top:.28em;width:15px;height:15px;border:2px solid var(--bc,var(--muted));border-radius:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 1em}
+.cols > div{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--surface)}
+.cols h3{margin:0 0 .3em;font-size:.97rem}
+.cols p{margin:0;font-size:.92rem}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 1em}
+.vs > div{border-radius:8px;padding:10px 14px;background:var(--surface);border:1px solid var(--line)}
+.vs .no{border-left:5px solid #B83232}
+.vs .yes{border-left:5px solid #1B7048}
+.vs b{display:block;font-size:.85rem;margin-bottom:3px}
+.vs p{margin:0;font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 1em}
+.flow > div{flex:1 1 190px;border:2px solid var(--accent);border-radius:10px;padding:10px 13px;background:var(--surface)}
+.flow b{display:block;margin-bottom:3px}
+.flow small{color:var(--muted)}
+.tree{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;margin:0 0 1em}
+details.ans{margin:.2em 0 .9em}
+details.ans summary{cursor:pointer;font-weight:600;color:var(--bc,var(--accent))}
+details.ans > *{margin-top:.5em}
+.break{background:var(--bg);border:1px dashed var(--muted);border-radius:12px;text-align:center;padding:14px;margin-bottom:24px;color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:.85rem;margin-top:10px}
+
+@media (max-width:900px){
+  .layout{display:block}
+  nav.toc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+}
+
+/* ---------- Print / PDF ---------- */
+@page{size:A4;margin:16mm 14mm 18mm}
+@media print{
+  :root{--bg:#FFFFFF;--bg2:#FFFFFF}
+  html{font-size:9.2pt}
+  body{background:#fff;color:#13202E;line-height:1.48}
+  p{margin-bottom:.6em}
+  li{margin-bottom:.2em}
+  h3{margin-top:1em}
+  .box{margin:.75em 0;padding:10px 14px 3px}
+  .box .tag{margin-bottom:.3em}
+  .done{margin:.2em 0 .6em;padding:5px 9px}
+  th,td{padding:4px 8px;font-size:.9em}
+  .mh{margin-bottom:8px}
+  .outcome{margin-bottom:.7em}
+  .cols{gap:8px}
+  .cols > div{padding:7px 10px}
+  .vs{gap:8px}
+  .vs > div{padding:6px 10px}
+  .flow > div{padding:7px 10px}
+  .tree{padding:7px 10px}
+  #m9{font-size:.88em}
+  #m9 .box{margin:.55em 0}
+  #m9 .tag small{display:none}
+  #ref{break-before:page}
+  nav.toc{display:none}
+  .layout{display:block;max-width:none}
+  main{padding:0}
+  .cover{border-radius:0;break-after:page;min-height:240mm;display:flex;flex-direction:column;justify-content:flex-end;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .panel,section.module{border:0;border-radius:0;padding:0;margin:0 0 14px}
+  section.module{break-before:page}
+  .panel{break-inside:auto}
+  .box,.bar a,.mnum,.cols > div,.vs > div,.flow > div,th,.box ol.steps li::before,.legend i,.break,.outcome{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .box{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  tr{break-inside:avoid}
+  table{min-width:0}
+  .scroll{overflow:visible}
+  .break{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  .ref a::after{content:" (" attr(href) ")";font-size:.8em;color:#4B5A69;overflow-wrap:anywhere}
+  .cover a{color:#9EE3EA}
+  .cover a::after{content:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to main content</a>
+<div class="layout">
+
+<nav class="toc" aria-label="Workshop contents">
+  <p class="brand">Author Essentials<br>for AEM as a Cloud Service</p>
+  <ol>
+    <li><a href="#top">Overview and agenda <span class="t">2 hr</span></a></li>
+    <li><a href="#welcome">Welcome and setup <span class="t">6 min</span></a></li>
+    <li class="gap"><a href="#m1">1 Introduction <span class="t">4</span></a></li>
+    <li><a href="#m2">2 Architecture <span class="t">6</span></a></li>
+    <li><a href="#m3">3 Navigation and UI <span class="t">5</span></a></li>
+    <li><a href="#m4">4 Sites console <span class="t">5</span></a></li>
+    <li><a href="#m5">5 Page lifecycle <span class="t">10</span></a></li>
+    <li><a href="#m6">6 Templates and policies <span class="t">8</span></a></li>
+    <li><a href="#m7">7 Core Components <span class="t">14</span></a></li>
+    <li><a href="#m8">8 Assets <span class="t">9</span></a></li>
+    <li><a href="#m9">9 Fragments <span class="t">12</span></a></li>
+    <li><a href="#m10">10 Publishing <span class="t">8</span></a></li>
+    <li><a href="#m11">11 Workflows <span class="t">7</span></a></li>
+    <li><a href="#m12">12 Roles and permissions <span class="t">4</span></a></li>
+    <li><a href="#m13">13 SEO and accessibility <span class="t">6</span></a></li>
+    <li><a href="#m14">14 Best practices <span class="t">4</span></a></li>
+    <li class="gap"><a href="#wrap">Wrap-up and assessment <span class="t">7 min</span></a></li>
+    <li><a href="#ref">Quick reference</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="kicker">Hands-on workshop for content authors</div>
+  <h1>Author Essentials for AEM as a Cloud Service</h1>
+  <p class="sub">Build a real campaign page from scratch: pages, templates, components, assets, fragments, publishing, workflow, access, SEO and accessibility.</p>
+  <dl>
+    <div><dt>Level</dt><dd>Beginner, no prior AEM experience</dd></div>
+    <div><dt>Format</dt><dd>Key ideas, demo, hands-on exercise</dd></div>
+    <div><dt>Environment</dt><dd>Program 137117, environment 1400714</dd></div>
+    <div><dt>Author instance</dt><dd><a href="https://author-p137117-e1400714.adobeaemcloud.com/" target="_blank" rel="noopener noreferrer">author-p137117-e1400714.adobeaemcloud.com</a></dd></div>
+  </dl>
+</header>
+
+<!-- ============ OVERVIEW ============ -->
+<div class="panel" id="overview">
+  <h2>What participants will be able to do</h2>
+  <div class="two">
+    <ul>
+      <li>Explain Author, Preview and Publish and how content moves between them.</li>
+      <li>Find their way around the AEM interface and the Sites console.</li>
+      <li>Create, edit, copy, move, version and delete pages safely.</li>
+    </ul>
+    <ul>
+      <li>Build a page with Core Components, assets and fragments.</li>
+      <li>Publish, schedule, unpublish and run an approval workflow.</li>
+      <li>Apply SEO, accessibility and quality habits before go-live.</li>
+    </ul>
+  </div>
+
+  <h3>The running example</h3>
+  <p><strong>Northwind Outfitters</strong> (a fictional outdoor-gear company) is launching a <strong>Spring Trail Sale</strong>. Across the session every exercise adds one piece of the campaign landing page, so by the end participants have a finished page they can point to.</p>
+
+  <h3>Agenda at a glance</h3>
+  <nav class="bar" aria-label="Agenda, proportional to time">
+    <a class="g6" style="--m:6" href="#welcome" title="Welcome and setup, 6 min" aria-label="Welcome and setup, 6 min">W</a>
+    <a class="g1" style="--m:4" href="#m1" title="Module 1, 4 min" aria-label="Module 1, 4 min">1</a>
+    <a class="g1" style="--m:6" href="#m2" title="Module 2, 6 min" aria-label="Module 2, 6 min">2</a>
+    <a class="g1" style="--m:5" href="#m3" title="Module 3, 5 min" aria-label="Module 3, 5 min">3</a>
+    <a class="g1" style="--m:5" href="#m4" title="Module 4, 5 min" aria-label="Module 4, 5 min">4</a>
+    <a class="g2" style="--m:10" href="#m5" title="Module 5, 10 min" aria-label="Module 5, 10 min">5</a>
+    <a class="g2" style="--m:8" href="#m6" title="Module 6, 8 min" aria-label="Module 6, 8 min">6</a>
+    <a class="g2" style="--m:14" href="#m7" title="Module 7, 14 min" aria-label="Module 7, 14 min">7</a>
+    <a class="g6" style="--m:5" href="#break" title="Break, 5 min" aria-label="Break, 5 min">B</a>
+    <a class="g3" style="--m:9" href="#m8" title="Module 8, 9 min" aria-label="Module 8, 9 min">8</a>
+    <a class="g3" style="--m:12" href="#m9" title="Module 9, 12 min" aria-label="Module 9, 12 min">9</a>
+    <a class="g4" style="--m:8" href="#m10" title="Module 10, 8 min" aria-label="Module 10, 8 min">10</a>
+    <a class="g4" style="--m:7" href="#m11" title="Module 11, 7 min" aria-label="Module 11, 7 min">11</a>
+    <a class="g4" style="--m:4" href="#m12" title="Module 12, 4 min" aria-label="Module 12, 4 min">12</a>
+    <a class="g5" style="--m:6" href="#m13" title="Module 13, 6 min" aria-label="Module 13, 6 min">13</a>
+    <a class="g5" style="--m:4" href="#m14" title="Module 14, 4 min" aria-label="Module 14, 4 min">14</a>
+    <a class="g6" style="--m:7" href="#wrap" title="Wrap-up, 7 min" aria-label="Wrap-up, 7 min">?</a>
+  </nav>
+  <div class="legend">
+    <span><i style="background:#1F4E79"></i>Orientation</span>
+    <span><i style="background:#0E7C86"></i>Build pages</span>
+    <span><i style="background:#5B3FA5"></i>Reuse content</span>
+    <span><i style="background:#A85500"></i>Publish and govern</span>
+    <span><i style="background:#1B7048"></i>Quality</span>
+    <span><i style="background:#6B7785"></i>Setup, break, wrap-up</span>
+  </div>
+
+  <div class="scroll"><table>
+    <thead><tr><th>Clock</th><th>Module</th><th class="num">Min</th><th>Teach</th><th>Demo</th><th>Exercise</th></tr></thead>
+    <tbody>
+      <tr><td>0:00</td><td>Welcome and setup</td><td class="num">6</td><td>2</td><td>0</td><td>4</td></tr>
+      <tr><td>0:06</td><td>1 Introduction to AEM as a Cloud Service</td><td class="num">4</td><td>3</td><td>0</td><td>1 (check)</td></tr>
+      <tr><td>0:10</td><td>2 Architecture: Author, Publish, Preview</td><td class="num">6</td><td>2</td><td>3</td><td>1 (check)</td></tr>
+      <tr><td>0:16</td><td>3 Navigation and user interface</td><td class="num">5</td><td>1</td><td>1</td><td>3</td></tr>
+      <tr><td>0:21</td><td>4 Sites console and page management</td><td class="num">5</td><td>2</td><td>1</td><td>2</td></tr>
+      <tr><td>0:26</td><td>5 Create, edit, copy, move, delete</td><td class="num">10</td><td>2</td><td>3</td><td>5</td></tr>
+      <tr><td>0:36</td><td>6 Templates, components, content policies</td><td class="num">8</td><td>2</td><td>3</td><td>3</td></tr>
+      <tr><td>0:44</td><td>7 Core Components and page authoring</td><td class="num">14</td><td>2</td><td>3</td><td>9</td></tr>
+      <tr><td>0:58</td><td>Break</td><td class="num">5</td><td colspan="3"></td></tr>
+      <tr><td>1:03</td><td>8 Digital Asset Management</td><td class="num">9</td><td>2</td><td>2</td><td>5</td></tr>
+      <tr><td>1:12</td><td>9 Content Fragments and Experience Fragments</td><td class="num">12</td><td>3</td><td>3</td><td>6</td></tr>
+      <tr><td>1:24</td><td>10 Publishing, unpublishing, scheduling</td><td class="num">8</td><td>2</td><td>2</td><td>4</td></tr>
+      <tr><td>1:32</td><td>11 Workflows and approvals</td><td class="num">7</td><td>2</td><td>2</td><td>3</td></tr>
+      <tr><td>1:39</td><td>12 Roles and permissions</td><td class="num">4</td><td>2</td><td>0</td><td>2</td></tr>
+      <tr><td>1:43</td><td>13 SEO and accessibility basics</td><td class="num">6</td><td>2</td><td>0</td><td>4</td></tr>
+      <tr><td>1:49</td><td>14 Authoring best practices</td><td class="num">4</td><td>1</td><td>0</td><td>3</td></tr>
+      <tr><td>1:53</td><td>Wrap-up: assessment and questions</td><td class="num">7</td><td>0</td><td>0</td><td>7</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ============ WELCOME ============ -->
+<section class="module" id="welcome">
+  <header class="mh"><div class="mnum">W</div>
+    <div><h2>Welcome and setup</h2><p class="meta"><b>6 min</b> &middot; Teach 2 &middot; Exercise 4</p></div></header>
+  <p class="outcome">By the end of this block everyone is signed in and sees their sandbox.</p>
+
+  <div class="box teach"><div class="tag">How this session works</div>
+    <ul>
+      <li>You will build a landing page for a fictional Spring Trail Sale. Every module adds one piece.</li>
+      <li>Each module has the same rhythm: a few key ideas, a short demo to watch, then an exercise for you to try.</li>
+      <li>Work in the sandbox only, and start the name of everything you create with your initials.</li>
+    </ul>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: sign in and find your place <small>4 min</small></div>
+    <ol class="steps">
+      <li>Open <a href="https://author-p137117-e1400714.adobeaemcloud.com/" target="_blank" rel="noopener noreferrer">the Author URL</a> and sign in with your Adobe ID.</li>
+      <li>Choose <strong>Sites</strong> on the start page.</li>
+      <li>Open the sandbox site the trainer names, for example <code>northwind-training</code>.</li>
+      <li>Write your initials on a sticky note. You will use them for every item you create.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> you can see the sandbox in the Sites console. Raise a hand if you see an access message.</p>
+  </div>
+
+  <div class="box ex"><div class="tag">Naming rule for all exercises</div>
+    <p>Start the name of everything you create with your initials. With initials <code>jd</code> you would create <code>jd-spring-trail-sale</code>, <code>jd-assets</code> and so on. This keeps your work separate from your colleagues’ work.</p>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/quick-start" target="_blank" rel="noopener noreferrer">Quick Start Guide to Authoring</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/onboarding/journey/overview" target="_blank" rel="noopener noreferrer">Onboarding Journey overview</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 1 ============ -->
+<section class="module" id="m1">
+  <header class="mh"><div class="mnum">1</div>
+    <div><h2>Introduction to AEM as a Cloud Service</h2><p class="meta"><b>4 min</b> &middot; Teach 3 &middot; Check 1</p></div></header>
+  <p class="outcome">You can explain what AEM as a Cloud Service is and read the parts of your environment URL.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <p><strong>AEM as a Cloud Service</strong> (AEMaaCS) is Adobe’s cloud-native content management and digital asset management platform. Adobe hosts, scales, secures and updates it, so the team focuses on content and experiences.</p>
+    <div class="cols">
+      <div><h3>Always current</h3><p>Updates arrive continuously. There are no upgrade projects.</p></div>
+      <div><h3>Elastic</h3><p>Author and Publish capacity scales with demand.</p></div>
+      <div><h3>Fast delivery</h3><p>A CDN and Dispatcher cache sit in front of Publish.</p></div>
+      <div><h3>Managed deployment</h3><p>Developers deploy through Cloud Manager. Authors work with content only.</p></div>
+    </div>
+    <p>Typical environments are <strong>Production</strong> (live), <strong>Stage</strong> (pre-production checks) and <strong>Development</strong> (testing).</p>
+  </div>
+
+  <div class="box eg"><div class="tag">Example: reading your URL</div>
+    <div class="tree">author-p137117-e1400714.adobeaemcloud.com
+&#9474;      &#9474;       &#9474;
+&#9474;      &#9474;       &#9492;&#9472; e = environment id (1400714)
+&#9474;      &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; p = program id (137117)
+&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; tier (author, preview or publish)</div>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check <small>1 min</small></div>
+    <ol><li>Who applies AEM updates in AEMaaCS?</li><li>What do the two numbers in the URL identify?</li></ol>
+    <details class="ans"><summary>Show answers</summary><ol><li>Adobe, continuously and automatically.</li><li>The program and the environment within it.</li></ol></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/overview/introduction" target="_blank" rel="noopener noreferrer">An Introduction to AEM as a Cloud Service</a></li>
+      <li><a href="https://experienceleague.adobe.com/docs/experience-manager-cloud-service/overview/what-is-new-and-different.html" target="_blank" rel="noopener noreferrer">What is New and What is Different</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/overview/terminology" target="_blank" rel="noopener noreferrer">AEM as a Cloud Service Terminology</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 2 ============ -->
+<section class="module" id="m2">
+  <header class="mh"><div class="mnum">2</div>
+    <div><h2>AEM Architecture Overview (Author, Publish, Preview)</h2><p class="meta"><b>6 min</b> &middot; Teach 2 &middot; Demo 3 &middot; Check 1</p></div></header>
+  <p class="outcome">You can describe the three tiers and explain why visitors do not see edits until you publish.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <div class="flow">
+      <div><b>Author</b>Create, edit, review and manage. Sign-in required.<br><small>author-p137117-e1400714</small></div>
+      <div><b>Preview</b>Publish-like view for stakeholders before go-live. Restricted access.<br><small>preview-p137117-e1400714</small></div>
+      <div><b>Publish</b>Serves visitors. Read-only, cached, delivered via CDN.<br><small>publish-p137117-e1400714</small></div>
+    </div>
+    <p>Edits are saved on Author only. Publishing <em>distributes</em> the page and what it needs (such as images) to the target tier. Caching can delay what visitors see by a few minutes.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Path</th><th>Holds</th><th>Authors edit it?</th></tr></thead>
+      <tbody>
+        <tr><td><code>/content</code></td><td>Pages</td><td>Yes</td></tr>
+        <tr><td><code>/content/dam</code></td><td>Assets and Content Fragments</td><td>Yes</td></tr>
+        <tr><td><code>/content/experience-fragments</code></td><td>Experience Fragments</td><td>Yes</td></tr>
+        <tr><td><code>/conf</code></td><td>Templates, policies, fragment models</td><td>Template authors and admins</td></tr>
+        <tr><td><code>/apps</code>, <code>/libs</code></td><td>Code</td><td>No, deployed through Cloud Manager</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo: Author view versus visitor view <small>3 min</small></div>
+    <ol class="steps">
+      <li>Open any published sandbox page in the editor. Notice the toolbars, side panel and component outlines.</li>
+      <li>Open the <strong>Page Information</strong> menu and choose <strong>View as Published</strong>.</li>
+      <li>Notice that the new tab has no editing tools. Look at the address bar: the URL ends with <code>?wcmmode=disabled</code>.</li>
+      <li>Open the Preview or Publish URL of the same page in a private window and compare.</li>
+    </ol>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check <small>1 min</small></div>
+    <ol><li>Where do edits live before publishing?</li><li>What is Preview for?</li></ol>
+    <details class="ans"><summary>Show answers</summary><ol><li>On the Author tier only.</li><li>Reviewing content in a publish-like environment, with restricted access, before go-live.</li></ol></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/author-publish" target="_blank" rel="noopener noreferrer">Authoring and Publishing Concepts (Author, Preview, Publish)</a></li>
+      <li><a href="https://experienceleague.adobe.com/docs/experience-manager-cloud-service/overview/architecture.html?lang=en" target="_blank" rel="noopener noreferrer">An Introduction to the Architecture of AEM as a Cloud Service</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/previewing-content" target="_blank" rel="noopener noreferrer">Previewing Content</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 3 ============ -->
+<section class="module" id="m3">
+  <header class="mh"><div class="mnum">3</div>
+    <div><h2>AEM Navigation and User Interface</h2><p class="meta"><b>5 min</b> &middot; Teach 1 &middot; Demo 1 &middot; Exercise 3</p></div></header>
+  <p class="outcome">You can move between consoles, switch views and use the rail panels without getting lost.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <ul>
+      <li><strong>Global navigation:</strong> select the <strong>Adobe Experience Manager</strong> link at the top left to open Sites, Assets, Experience Fragments, Tools and the other consoles you can access.</li>
+      <li><strong>Top bar:</strong> search, help, notifications and your profile.</li>
+      <li><strong>Views:</strong> Column, Card and List. List view is best for status and sorting.</li>
+      <li><strong>Selection mode:</strong> select an item to reveal toolbar actions for it.</li>
+      <li><strong>Rail:</strong> the left rail toggles Filters, Timeline and References.</li>
+    </ul>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo <small>1 min</small></div>
+    <p>Open the global navigation, switch Sites from Column to List view, select a page and toggle <strong>Timeline</strong> and <strong>References</strong>.</p>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: scavenger hunt <small>3 min</small></div>
+    <ul class="checklist">
+      <li>Find the <strong>Assets</strong> console and return to Sites.</li>
+      <li>Switch Sites to <strong>List view</strong> and sort by <em>Modified</em>.</li>
+      <li>Select a page and open its <strong>References</strong> in the rail.</li>
+      <li>Find <strong>Tools, General, Templates</strong>.</li>
+      <li>Find your <strong>Inbox</strong>.</li>
+    </ul>
+    <p class="done"><strong>You’re done when</strong> all five boxes are ticked. If a console is missing, your account does not have access to it, which is normal.</p>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/basic-handling" target="_blank" rel="noopener noreferrer">Basic Handling (AEM Sites UI and navigation)</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/quick-start" target="_blank" rel="noopener noreferrer">Quick Start Guide to Authoring</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/sites/page-authoring/basic-handling-sites-feature-video-use" target="_blank" rel="noopener noreferrer">Video: AEM Sites UI and navigation</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 4 ============ -->
+<section class="module" id="m4">
+  <header class="mh"><div class="mnum">4</div>
+    <div><h2>Sites Console and Page Management</h2><p class="meta"><b>5 min</b> &middot; Teach 2 &middot; Demo 1 &middot; Exercise 2</p></div></header>
+  <p class="outcome">You can read a site’s structure and a page’s status, and you know the difference between a title and a name.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <ul>
+      <li>Sites are organised as <strong>site root, language root, pages</strong>.</li>
+      <li>Toolbar actions: Create, Edit, Properties, Lock, Copy, Move, Delete, Quick Publish, Manage Publication, Unpublish.</li>
+      <li>The <strong>title</strong> is for people. The <strong>name</strong> becomes part of the URL.</li>
+    </ul>
+  </div>
+
+  <div class="box eg"><div class="tag">Example: structure and naming</div>
+    <div class="tree">/content/northwind
+  /en
+    /spring-trail-sale          title: Spring Trail Sale
+    /about-us                   title: About us</div>
+    <div class="vs">
+      <div class="yes"><b>Good name</b><p><code>spring-trail-sale</code>: lowercase, hyphenated, readable.</p></div>
+      <div class="no"><b>Weak name</b><p><code>Spring Trail SALE (final v2)</code>: spaces, capitals and noise in the URL.</p></div>
+    </div>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo <small>1 min</small></div>
+    <p>In List view, look at the template, modified date, published status and lock columns. Open <strong>Properties</strong> on one page and close without saving.</p>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: read the page <small>2 min</small></div>
+    <ol class="steps">
+      <li>In your sandbox, pick any page and write down its <strong>template</strong> and whether it is <strong>published</strong>.</li>
+      <li>Select it, open <strong>Properties</strong>, find the Title and Description fields, then cancel.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> you can say the template name and publication state of a page out loud.</p>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/introduction" target="_blank" rel="noopener noreferrer">The Sites Console</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/organizing-pages" target="_blank" rel="noopener noreferrer">Organizing Pages (titles, names and structure)</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/page-properties" target="_blank" rel="noopener noreferrer">Page Properties</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 5 ============ -->
+<section class="module" id="m5">
+  <header class="mh"><div class="mnum">5</div>
+    <div><h2>Page Creation, Editing, Copying, Moving and Deletion</h2><p class="meta"><b>10 min</b> &middot; Teach 2 &middot; Demo 3 &middot; Exercise 5</p></div></header>
+  <p class="outcome">You can create a page, edit it, protect your work with versions, and copy, move or delete it without breaking links.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <div class="scroll"><table>
+      <thead><tr><th>Action</th><th>What to remember</th></tr></thead>
+      <tbody>
+        <tr><td>Create</td><td><strong>Create, Page</strong>, choose a template, enter a Title and a Name.</td></tr>
+        <tr><td>Edit</td><td>Modes: Edit, Layout, Preview. Side panel: Assets, Components, Content Tree.</td></tr>
+        <tr><td>Version</td><td>In Sites, select the page and open <strong>Timeline</strong>. Use the ellipsis next to the comment field, then <strong>Save as Version</strong>. To go back, select the version and choose <strong>Revert to this Version</strong>.</td></tr>
+        <tr><td>Copy</td><td>The copy is unpublished and needs its own title and description.</td></tr>
+        <tr><td>Move or rename</td><td>Choose <strong>Adjust references</strong> so links elsewhere keep working. A published page is unpublished during the move, so keep <strong>Republish</strong> ticked.</td></tr>
+        <tr><td>Delete</td><td>Read the confirmation. If AEM says the page is referenced, stop and check <strong>References</strong> first. Unpublish live pages before deleting.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo: the safe page lifecycle <small>3 min</small></div>
+    <ol class="steps">
+      <li>Create a page titled “Demo campaign” with name <code>demo-campaign</code>.</li>
+      <li>Open it and add a Title. Back in Sites, select the page and use <strong>Timeline, Save as Version</strong> with the label “v1”. Add a Text component, then select “v1” in Timeline and choose <strong>Revert to this Version</strong>.</li>
+      <li>Copy and paste the page, then move the copy with <strong>Adjust references</strong> ticked.</li>
+      <li>Delete the copy and point out the confirmation dialog. If a page is referenced elsewhere, AEM warns you here.</li>
+    </ol>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: create the campaign page <small>5 min</small></div>
+    <ol class="steps">
+      <li>In your sandbox choose <strong>Create, Page</strong>. Select the template your trainer names.</li>
+      <li>Title: <code>Spring Trail Sale</code>. Name: <code>&lt;initials&gt;-spring-trail-sale</code>. Create and open it.</li>
+      <li>Add a <strong>Title</strong> component. Back in Sites, select the page, open <strong>Timeline</strong> and choose <strong>Save as Version</strong> with the label “v1 skeleton”.</li>
+      <li>Add a <strong>Text</strong> component with any sentence. In Timeline select “v1 skeleton”, choose <strong>Revert to this Version</strong>, then reopen the page and confirm the text is gone.</li>
+      <li>Back in Sites, copy the page, paste it, then <strong>delete the copy</strong> and read the confirmation message before confirming.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> your <code>&lt;initials&gt;-spring-trail-sale</code> page exists with a Title component and you have no leftover copy.</p>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check</div>
+    <ol><li>Which move option keeps links on other pages working?</li><li>How do you undo yesterday’s edit?</li></ol>
+    <details class="ans"><summary>Show answers</summary><ol><li>Adjust references.</li><li>Open Timeline and choose Revert to this Version on a saved version.</li></ol></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/managing-pages" target="_blank" rel="noopener noreferrer">Managing Pages (create, copy, move, delete)</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/page-versions" target="_blank" rel="noopener noreferrer">Working with Page Versions</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/page-editor/introduction" target="_blank" rel="noopener noreferrer">The AEM Page Editor</a></li>
+      <li><a href="https://experienceleague.adobe.com/docs/experience-manager-cloud-service/sites/authoring/fundamentals/editing-content.html?lang=en" target="_blank" rel="noopener noreferrer">Editing Page Content with the AEM Page Editor</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 6 ============ -->
+<section class="module" id="m6">
+  <header class="mh"><div class="mnum">6</div>
+    <div><h2>Templates, Components and Content Policies</h2><p class="meta"><b>8 min</b> &middot; Teach 2 &middot; Demo 3 &middot; Exercise 3</p></div></header>
+  <p class="outcome">You can explain how a template shapes a page and how policies limit what authors can add.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <ul>
+      <li><strong>Template type</strong> is a blueprint. A <strong>template</strong> is built from it. A <strong>page</strong> is created from a template.</li>
+      <li><strong>Structure</strong> is fixed on every page (for example header, footer). <strong>Initial content</strong> is a starting copy authors can change. <strong>Layout</strong> sets responsive behaviour.</li>
+      <li><strong>Policies</strong> control rules such as which components a container allows and which heading levels the Title offers.</li>
+      <li>Templates live under <strong>Tools, General, Templates</strong> and are usually managed by template authors only.</li>
+    </ul>
+  </div>
+
+  <div class="box eg"><div class="tag">Example: a policy at work</div>
+    <p>Northwind’s template locks an H1 in the page header. The Title component policy allows only H2 to H4 inside the body. Result: every page has exactly one H1, and authors cannot break the heading order by accident.</p>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo: inside a template <small>3 min</small></div>
+    <ol class="steps">
+      <li>Open <strong>Tools, General, Templates</strong> and open the template used by the sandbox.</li>
+      <li>Switch between <strong>Structure</strong>, <strong>Initial Content</strong> and <strong>Layout</strong>.</li>
+      <li>In Structure mode select the main container and open its <strong>policy</strong> to show the allowed components.</li>
+    </ol>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: spot the guardrails <small>3 min</small></div>
+    <ol class="steps">
+      <li>Open your <code>spring-trail-sale</code> page. Click the Title component and open <strong>Configure</strong>. Which heading levels are offered?</li>
+      <li>Open the <strong>Components</strong> panel. List two components you can add and one you cannot see.</li>
+      <li>Try to delete a locked part of the page (for example a header) and note what happens.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> you can name one thing the template locks and one thing it lets you change.</p>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/page-editor/templates" target="_blank" rel="noopener noreferrer">Templates to Create Pages that are Editable with the Page Editor</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/full-stack/components-templates/templates" target="_blank" rel="noopener noreferrer">Editable Templates (technical background)</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 7 ============ -->
+<section class="module" id="m7">
+  <header class="mh"><div class="mnum">7</div>
+    <div><h2>Core Components and Page Authoring</h2><p class="meta"><b>14 min</b> &middot; Teach 2 &middot; Demo 3 &middot; Exercise 9</p></div></header>
+  <p class="outcome">You can build a clean, responsive page from Core Components and check it in Layout and Preview modes.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <div class="scroll"><table>
+      <thead><tr><th>Need</th><th>Component</th></tr></thead>
+      <tbody>
+        <tr><td>Headings and body text</td><td>Title, Text</td></tr>
+        <tr><td>Pictures</td><td>Image (alt text, decorative option, link)</td></tr>
+        <tr><td>Calls to action</td><td>Button, Teaser</td></tr>
+        <tr><td>Grouping</td><td>Container, Tabs, Accordion, Carousel</td></tr>
+        <tr><td>Navigation</td><td>Navigation, Breadcrumb, List</td></tr>
+        <tr><td>Reuse</td><td>Content Fragment, Experience Fragment</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Add</strong> by dragging from the Components panel or using <strong>+</strong> in a container. <strong>Configure</strong> with the wrench. <strong>Move</strong> by dragging the handle. Use the <strong>Content Tree</strong> when elements overlap.</p>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo: build a block in 3 minutes</div>
+    <ol class="steps">
+      <li>Add a Teaser and fill its title, description and link.</li>
+      <li>Drag an image from the Assets panel into an Image component and set alt text.</li>
+      <li>Switch to <strong>Layout</strong> mode and show the device emulator. Then switch to <strong>Preview</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="box eg"><div class="tag">Copy deck for the Spring Trail Sale page</div>
+    <div class="scroll"><table>
+      <thead><tr><th>Component</th><th>Content to enter</th></tr></thead>
+      <tbody>
+        <tr><td>Title</td><td>Spring Trail Sale. Use the heading level your template offers, so the page ends with exactly one H1.</td></tr>
+        <tr><td>Text</td><td>Gear up for the season with up to 30% off tents, boots and packs. The sale ends on 15 April while stocks last.</td></tr>
+        <tr><td>Image</td><td>Any trail image. Alt text: <em>Hiker standing on a ridge at sunrise, looking over a valley</em></td></tr>
+        <tr><td>Teaser</td><td>Title <em>Shop tents</em>. Description <em>Lightweight shelters for every trip.</em> Link to another sandbox page.</td></tr>
+        <tr><td>Button</td><td>Text <em>See all offers</em>, link to any sandbox page</td></tr>
+        <tr><td>Accordion</td><td>Item 1: <em>Can I return sale items?</em> Yes, within 30 days with proof of purchase.<br>Item 2: <em>How long does delivery take?</em> Most orders arrive within 3 to 5 working days.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: build the page <small>9 min</small></div>
+    <ol class="steps">
+      <li>Open <code>&lt;initials&gt;-spring-trail-sale</code> in the editor.</li>
+      <li>Add or update the <strong>Title</strong> and <strong>Text</strong> using the copy deck.</li>
+      <li>Add an <strong>Image</strong>. If assets are not ready yet, leave it empty. You will fill it in Module 8.</li>
+      <li>Add a <strong>Teaser</strong> and a <strong>Button</strong> using the copy deck.</li>
+      <li>Add an <strong>Accordion</strong> with the two FAQ items.</li>
+      <li>Switch to <strong>Layout</strong> mode, open the device emulator and check mobile width.</li>
+      <li>Switch to <strong>Preview</strong> and click every link and accordion item.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> the page has six components and reads well on a phone-sized view.</p>
+    <p><strong>Fast finisher:</strong> add a <strong>Separator</strong> between the Teaser and the Accordion and compare it in Preview.</p>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check</div>
+    <ol><li>You cannot click a container because child items overlap it. What helps?</li></ol>
+    <details class="ans"><summary>Show answer</summary><p>Use the Content Tree in the side panel, or select a child and use the Parent action.</p></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/introduction" target="_blank" rel="noopener noreferrer">Core Components Introduction</a></li>
+      <li><a href="https://experienceleague.adobe.com/docs/experience-manager-core-components/using/get-started/authoring.html" target="_blank" rel="noopener noreferrer">Author with Core Components</a></li>
+      <li><a href="https://experienceleague.adobe.com/docs/experience-manager-cloud-service/sites/authoring/fundamentals/editing-content.html?lang=en" target="_blank" rel="noopener noreferrer">Editing Page Content with the AEM Page Editor</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="break" id="break">Break &middot; 5 minutes &middot; stay signed in</div>
+
+<!-- ============ MODULE 8 ============ -->
+<section class="module" id="m8">
+  <header class="mh"><div class="mnum">8</div>
+    <div><h2>Digital Asset Management (AEM Assets)</h2><p class="meta"><b>9 min</b> &middot; Teach 2 &middot; Demo 2 &middot; Exercise 5</p></div></header>
+  <p class="outcome">You can upload, describe and organise assets, then use one on a page.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <ul>
+      <li>Assets live under <strong>Assets, Files</strong> (<code>/content/dam</code>). After upload, AEM extracts metadata and creates <strong>renditions</strong> (other sizes and formats) in the background, so thumbnails can take a moment.</li>
+      <li><strong>Folders</strong> give structure. <strong>Collections</strong> group assets across folders for a project.</li>
+      <li><strong>Metadata and tags</strong> make assets findable. The description is a good starting point for alt text.</li>
+      <li>Check <strong>References</strong> before you replace or delete an asset.</li>
+    </ul>
+  </div>
+
+  <div class="box eg"><div class="tag">Example: a well-prepared asset</div>
+    <div class="vs">
+      <div class="no"><b>Weak</b><p>File <code>IMG_4821.JPG</code>. No title, no description, no tags.</p></div>
+      <div class="yes"><b>Good</b><p>File <code>trail-ridge-sunrise.jpg</code>. Title: Trail ridge at sunrise. Description: Hiker on a ridge at sunrise. Tags: outdoors, spring-sale.</p></div>
+    </div>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo <small>2 min</small></div>
+    <p>Create a folder, drag in an image, open its details page, show the renditions, edit the metadata and use the image editor to crop.</p>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: prepare and use an image <small>5 min</small></div>
+    <ol class="steps">
+      <li>Open <strong>Assets, Files</strong> and the training folder. Create a folder <code>&lt;initials&gt;-assets</code>.</li>
+      <li>Upload the three images provided by the trainer. Wait for thumbnails.</li>
+      <li>Open <code>trail-ridge-sunrise.jpg</code>. Set <strong>Title</strong>, <strong>Description</strong> and add one tag.</li>
+      <li>Open your campaign page and drag this image into the <strong>Image</strong> component. Add the alt text from the copy deck.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> the image shows on your page and its References panel lists the page.</p>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check</div>
+    <ol><li>What are renditions?</li></ol>
+    <details class="ans"><summary>Show answer</summary><p>Generated versions of the original asset in other sizes and formats.</p></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/manage/manage-digital-assets" target="_blank" rel="noopener noreferrer">Manage your digital assets</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/overview" target="_blank" rel="noopener noreferrer">AEM Assets overview</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 9 ============ -->
+<section class="module" id="m9">
+  <header class="mh"><div class="mnum">9</div>
+    <div><h2>Content Fragments and Experience Fragments</h2><p class="meta"><b>12 min</b> &middot; Teach 3 &middot; Demo 3 &middot; Exercise 6</p></div></header>
+  <p class="outcome">You can choose between the two fragment types, create each one, and place both on a page.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Content Fragment</th><th>Experience Fragment</th></tr></thead>
+      <tbody>
+        <tr><td>What</td><td>Structured content without layout: an offer, an article, a FAQ.</td><td>A reusable group of components with layout: a banner, a footer.</td></tr>
+        <tr><td>Defined by</td><td>A Content Fragment Model (fields)</td><td>An Experience Fragment template and its components</td></tr>
+        <tr><td>Lives in</td><td>Assets (<code>/content/dam</code>). Reused on pages and other channels, including headless apps.</td><td>Experience Fragments console. Reused on pages.</td></tr>
+        <tr><td>Variations</td><td>Master plus variations, such as a short text</td><td>Master plus variations, such as web or social</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Rule of thumb:</strong> if the content is data that can appear in many designs, use a Content Fragment. If it is a designed block, use an Experience Fragment.</p>
+  </div>
+
+  <div class="box eg"><div class="tag">Example: the sale offer, two ways</div>
+    <p><strong>Content Fragment “Tent offer”:</strong> Headline <em>20% off ultralight tents</em>. Terms <em>Selected models only. Ends 15 April.</em> Valid until <em>15 April</em>. Reused on the website and in a mobile app.</p>
+    <p><strong>Experience Fragment “Sale banner”:</strong> a Teaser with image, title <em>Spring Trail Sale</em> and a button. Reused at the top of several pages.</p>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo <small>3 min</small></div>
+    <ol class="steps">
+      <li>Create a Content Fragment from the Promo Offer model, fill the fields and add a variation.</li>
+      <li>Open <strong>Experience Fragments</strong>, create a fragment, build a Teaser in the master variation.</li>
+      <li>Place each on a page with the matching component and show that the fragment edit shows on the page after you reload.</li>
+    </ol>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: add both fragments <small>6 min</small></div>
+    <ol class="steps">
+      <li><strong>Content Fragment.</strong> In your assets folder, <strong>Create, Content Fragment</strong>, choose the model <em>Promo Offer</em>, title it <code>&lt;initials&gt;-tent-offer</code> and fill the three fields using the example above. Save.</li>
+      <li>On your campaign page add the <strong>Content Fragment</strong> component, select your fragment and save.</li>
+      <li><strong>Experience Fragment.</strong> In <strong>Experience Fragments</strong>, create <code>&lt;initials&gt;-sale-banner</code> and put a Teaser in its master variation.</li>
+      <li>On your campaign page, above the Title, add the <strong>Experience Fragment</strong> component and select the banner.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> the page shows the offer text and the banner. <em>Fast finisher:</em> add a “Short” variation to the fragment and switch the page to it.</p>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check</div>
+    <ol><li>Which type fits a FAQ answer used on a website and in an app?</li><li>Which fits a banner with image and button reused on ten pages?</li></ol>
+    <details class="ans"><summary>Show answers</summary><ol><li>Content Fragment.</li><li>Experience Fragment.</li></ol></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/content-fragments/content-fragments" target="_blank" rel="noopener noreferrer">Working with Content Fragments</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/fragments/content-fragments" target="_blank" rel="noopener noreferrer">Using Content Fragments in page authoring</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/administering/content-fragments/managing-content-fragment-models" target="_blank" rel="noopener noreferrer">Content Fragment Models</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/fragments/experience-fragments" target="_blank" rel="noopener noreferrer">Experience Fragments</a></li>
+      <li><a href="https://experienceleague.adobe.com/docs/experience-manager-learn/sites/content-fragments/understand-content-fragments-and-experience-fragments.html" target="_blank" rel="noopener noreferrer">Understanding Content Fragments and Experience Fragments</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 10 ============ -->
+<section class="module" id="m10">
+  <header class="mh"><div class="mnum">10</div>
+    <div><h2>Content Publishing, Unpublishing and Scheduling</h2><p class="meta"><b>8 min</b> &middot; Teach 2 &middot; Demo 2 &middot; Exercise 4</p></div></header>
+  <p class="outcome">You can publish a page with everything it needs, schedule a go-live, and take content offline.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <div class="scroll"><table>
+      <thead><tr><th>Option</th><th>Use it to</th></tr></thead>
+      <tbody>
+        <tr><td>Quick Publish</td><td>Publish the selected pages now. Child pages are not included. Unpublished references, such as images, are published with the page.</td></tr>
+        <tr><td>Manage Publication</td><td>Choose Publish or Unpublish, <em>Now</em> or <em>Later</em>, include child pages, and review referenced items such as images and fragments.</td></tr>
+        <tr><td>Unpublish</td><td>Remove from the live site.</td></tr>
+        <tr><td>Preview destination</td><td>In Manage Publication, choose <strong>Preview</strong> as the destination to send content to the Preview tier for review. Available only where a Preview service is set up.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Edits to a published page stay on Author until you publish again. After publishing, visitors may see the old version for a few minutes because of caching.</p>
+  </div>
+
+  <div class="box eg"><div class="tag">Example: a timed launch</div>
+    <p>The sale goes live on 1 April at 08:00 and ends on 15 April at 23:59. Use <strong>Manage Publication, Later</strong> to schedule the publish for 1 April 08:00, and a scheduled <strong>Unpublish</strong> for 15 April 23:59.</p>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo <small>2 min</small></div>
+    <p>Open Manage Publication on a page. Show the references list, the <em>Later</em> option with a date picker, and the published status in List view.</p>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: publish and verify <small>4 min</small></div>
+    <ol class="steps">
+      <li>In Sites, select your campaign page and choose <strong>Manage Publication</strong>. Action: Publish. When: Now.</li>
+      <li>Check that the references list includes your image, content fragment and experience fragment. Confirm.</li>
+      <li>Open the Publish or Preview URL in a private window. If you still see the old version, wait a minute and refresh.</li>
+      <li>Open Manage Publication again and choose <strong>Later</strong> for an unpublish. Look at the date picker, then cancel.</li>
+      <li>Select the page and choose <strong>Unpublish</strong>. Confirm it is gone for visitors.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> you have seen the page live and then removed.</p>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check</div>
+    <ol><li>You edit a published page. Is the change live?</li></ol>
+    <details class="ans"><summary>Show answer</summary><p>No. The edit stays on Author until you publish again.</p></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/publishing-pages" target="_blank" rel="noopener noreferrer">Publishing Pages (Quick Publish and Manage Publication)</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/previewing-content" target="_blank" rel="noopener noreferrer">Previewing Content</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 11 ============ -->
+<section class="module" id="m11">
+  <header class="mh"><div class="mnum">11</div>
+    <div><h2>Basic Workflows and Approval Processes</h2><p class="meta"><b>7 min</b> &middot; Teach 2 &middot; Demo 2 &middot; Exercise 3</p></div></header>
+  <p class="outcome">You can start an approval workflow and complete a task from the Inbox.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <ul>
+      <li>A <strong>workflow model</strong> defines steps. An <strong>instance</strong> is one run on a page or asset. A <strong>work item</strong> is a task assigned to a person, shown in the <strong>Inbox</strong>.</li>
+      <li>Typical models are <strong>Request for Activation</strong> and <strong>Request for Deactivation</strong>. Names and steps vary, so use the model your trainer names.</li>
+    </ul>
+    <div class="flow">
+      <div><b>Author</b>Starts the workflow on the page and picks an approver.</div>
+      <div><b>Approver</b>Opens the Inbox task, reviews the page, approves or rejects.</div>
+      <div><b>System</b>On approval the workflow publishes the page.</div>
+    </div>
+  </div>
+
+  <div class="box demo"><div class="tag">Demo <small>2 min</small></div>
+    <ol class="steps">
+      <li>Select the page in Sites and choose <strong>Create, Workflow</strong> (or, in the editor, <strong>Page Information, Start Workflow</strong>). Choose the approval model and give it a title. Assign an approver if the model asks for one.</li>
+      <li>Switch accounts or windows to the Inbox, open the task, add a comment and approve.</li>
+    </ol>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: approve in pairs <small>3 min</small></div>
+    <p><strong>Partner A</strong> is the author. <strong>Partner B</strong> is the approver. Swap if time allows.</p>
+    <ol class="steps">
+      <li>A: start the approval workflow on your campaign page and assign B.</li>
+      <li>B: open the <strong>Inbox</strong>, open the task, review the page, add a comment and approve.</li>
+      <li>A: check the page is published, or ask the trainer where the result is visible.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> the Inbox task is closed and the page status has changed.</p>
+  </div>
+
+  <div class="box chk"><div class="tag">Quick check</div>
+    <ol><li>Where do approvers find their tasks?</li></ol>
+    <details class="ans"><summary>Show answer</summary><p>In the Inbox.</p></details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/workflows/overview" target="_blank" rel="noopener noreferrer">Working with Workflows</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/workflows/applying" target="_blank" rel="noopener noreferrer">Applying Workflows to Pages</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/workflows/participating" target="_blank" rel="noopener noreferrer">Participating in Workflows</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/inbox" target="_blank" rel="noopener noreferrer">Your Inbox</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 12 ============ -->
+<section class="module" id="m12">
+  <header class="mh"><div class="mnum">12</div>
+    <div><h2>User Roles and Permissions</h2><p class="meta"><b>4 min</b> &middot; Teach 2 &middot; Exercise 2</p></div></header>
+  <p class="outcome">You can explain the two layers of access and sketch a least-privilege permission set.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <ol>
+      <li><strong>Who can get in:</strong> administrators add users to <strong>product profiles</strong> (for example <strong>AEM Users</strong> and <strong>AEM Administrators</strong>) in Adobe Admin Console.</li>
+      <li><strong>What they can do:</strong> AEM groups and permissions on paths, managed in <strong>Tools, Security</strong>.</li>
+    </ol>
+    <div class="scroll"><table>
+      <thead><tr><th>Permission</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Read, Modify, Create, Delete</td><td>See, change, add and remove content.</td></tr>
+        <tr><td>Read ACL, Edit ACL</td><td>See or change permissions. Admins only.</td></tr>
+        <tr><td>Replicate</td><td>Publish and unpublish. This separates editors from publishers.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Assign permissions to <strong>groups</strong>, grant the minimum needed, and keep deny entries rare.</p>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: paper matrix <small>2 min</small></div>
+    <p>Northwind has three teams: <em>Campaign editors</em>, <em>Brand team</em> and a <em>Legal reviewer</em>. Fill in what each needs on <code>/content/northwind/en</code> and <code>/content/dam/northwind</code>. Decide who gets <strong>Replicate</strong>.</p>
+    <details class="ans"><summary>Show a sample answer</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Team</th><th>Pages</th><th>Assets</th></tr></thead>
+        <tbody>
+          <tr><td>Campaign editors</td><td>Read, Create, Modify</td><td>Read</td></tr>
+          <tr><td>Brand team</td><td>Read, Modify</td><td>Read, Create, Modify, Delete</td></tr>
+          <tr><td>Legal reviewer</td><td>Read, Replicate (publishes after approval)</td><td>Read</td></tr>
+        </tbody>
+      </table></div>
+      <p>Editors cannot publish. The legal reviewer is the only group with Replicate, which enforces the approval step.</p>
+    </details>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/accessing/aem-users-groups-and-permissions" target="_blank" rel="noopener noreferrer">AEM users, groups and permissions</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/onboarding/journey/assign-profiles-aem" target="_blank" rel="noopener noreferrer">Assigning AEM product profiles</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/accessing/adobe-ims-product-profiles" target="_blank" rel="noopener noreferrer">Adobe IMS product profiles</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 13 ============ -->
+<section class="module" id="m13">
+  <header class="mh"><div class="mnum">13</div>
+    <div><h2>SEO and Accessibility Basics</h2><p class="meta"><b>6 min</b> &middot; Teach 2 &middot; Exercise 4</p></div></header>
+  <p class="outcome">You can complete the page properties that matter for search and fix the most common accessibility issues.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <ul>
+      <li><strong>Page title and description</strong> in Page Properties: unique and specific per page.</li>
+      <li><strong>One H1</strong>, then logical H2 and H3. Choose heading level for meaning, not size.</li>
+      <li><strong>Alt text</strong> for informative images. Mark purely decorative images as decorative.</li>
+      <li><strong>Descriptive link text</strong>, sufficient contrast, keyboard access, captions for video.</li>
+      <li>Canonical, robots and redirect settings: use only with guidance from your SEO or web team. Sitemap and robots.txt are project-managed.</li>
+    </ul>
+  </div>
+
+  <div class="box eg"><div class="tag">Examples: weak versus good</div>
+    <div class="vs">
+      <div class="no"><b>Weak: page title</b><p>Home</p></div>
+      <div class="yes"><b>Good: page title</b><p>Spring Trail Sale | Northwind Outfitters</p></div>
+      <div class="no"><b>Weak: alt text</b><p>image1.jpg</p></div>
+      <div class="yes"><b>Good: alt text</b><p>Hiker standing on a ridge at sunrise, looking over a valley</p></div>
+      <div class="no"><b>Weak: link text</b><p>Click here</p></div>
+      <div class="yes"><b>Good: link text</b><p>See all spring sale offers</p></div>
+      <div class="no"><b>Weak: description</b><p>Welcome to our page.</p></div>
+      <div class="yes"><b>Good: description</b><p>Save up to 30% on tents, boots and packs until 15 April. Free returns within 30 days.</p></div>
+    </div>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: optimise your page <small>4 min</small></div>
+    <ol class="steps">
+      <li>Select your campaign page and open <strong>Properties</strong>. Enter the good title and description from the examples. Save.</li>
+      <li>In the editor, confirm there is exactly one H1 and no skipped heading levels.</li>
+      <li>Check the Image alt text and the Button link text.</li>
+      <li>In Preview mode, press <strong>Tab</strong> repeatedly to move through the page with only the keyboard.</li>
+    </ol>
+    <p class="done"><strong>You’re done when</strong> you can reach the link, button and every accordion item using only the keyboard.</p>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/overview/seo-and-url-management" target="_blank" rel="noopener noreferrer">SEO and URL Management Best Practices</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/page-properties" target="_blank" rel="noopener noreferrer">Page Properties (title, description, SEO tab)</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/page-editor/accessible-content" target="_blank" rel="noopener noreferrer">Creating Accessible Content</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/compliance/accessibility/quick-guide-wcag" target="_blank" rel="noopener noreferrer">A Quick Guide to WCAG 2.1</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MODULE 14 ============ -->
+<section class="module" id="m14">
+  <header class="mh"><div class="mnum">14</div>
+    <div><h2>Authoring Best Practices</h2><p class="meta"><b>4 min</b> &middot; Teach 1 &middot; Exercise 3</p></div></header>
+  <p class="outcome">You can review a page against a short checklist before publishing it.</p>
+
+  <div class="box teach"><div class="tag">Key ideas</div>
+    <div class="cols">
+      <div><h3>Name consistently</h3><p>Lowercase, hyphenated, meaningful names for pages and assets.</p></div>
+      <div><h3>Reuse, don’t copy</h3><p>Use fragments for repeated content.</p></div>
+      <div><h3>Paste as plain text</h3><p>Avoid hidden formatting from Word or email.</p></div>
+      <div><h3>Check references</h3><p>Before moving, renaming or deleting.</p></div>
+      <div><h3>Save versions</h3><p>Before big changes.</p></div>
+      <div><h3>Preview first</h3><p>Check desktop and mobile, then publish.</p></div>
+    </div>
+  </div>
+
+  <div class="box ex"><div class="tag">Exercise: peer review <small>3 min</small></div>
+    <p>Swap laptops with a partner. Open their campaign page in Preview mode and tick each line.</p>
+    <ul class="checklist">
+      <li>Page title and description are specific</li>
+      <li>One H1 and logical heading order</li>
+      <li>Image has useful alt text</li>
+      <li>Link and button text make sense out of context</li>
+      <li>Fragments display correctly</li>
+      <li>Mobile layout looks right</li>
+      <li>Approved before publishing</li>
+    </ul>
+    <p class="done"><strong>You’re done when</strong> you have given your partner two specific, kind suggestions.</p>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/organizing-pages" target="_blank" rel="noopener noreferrer">Organizing Pages (naming conventions)</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/managing-pages" target="_blank" rel="noopener noreferrer">Managing Pages</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/page-versions" target="_blank" rel="noopener noreferrer">Working with Page Versions</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/sites-console/publishing-pages" target="_blank" rel="noopener noreferrer">Publishing Pages</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WRAP-UP ============ -->
+<section class="module" id="wrap">
+  <header class="mh"><div class="mnum">?</div>
+    <div><h2>Wrap-up: assessment and questions</h2><p class="meta"><b>7 min</b> &middot; Quiz 5 &middot; Questions 2</p></div></header>
+  <p class="outcome">You can check your own understanding and know what to do next.</p>
+
+  <div class="box chk"><div class="tag">Assessment <small>5 min, answer individually, then review together</small></div>
+    <ol>
+      <li>Which tier do you use to create and edit content, and which serves visitors?</li>
+      <li>You moved a page and some links broke. Which option would have prevented it?</li>
+      <li>Name the three template editor modes covered in this session.</li>
+      <li>Which component reuses a banner built in the Experience Fragments console?</li>
+      <li>A Content Fragment is created from what?</li>
+      <li>How do you make a page go live at 08:00 tomorrow?</li>
+      <li>Which permission allows publishing?</li>
+      <li>Name three accessibility checks you do before publishing.</li>
+    </ol>
+    <details class="ans"><summary>Show answer key</summary>
+      <ol>
+        <li>Author to create and edit. Publish (with Preview for review) serves visitors.</li>
+        <li>Adjust references.</li>
+        <li>Structure, Initial Content and Layout.</li>
+        <li>The Experience Fragment component.</li>
+        <li>A Content Fragment Model.</li>
+        <li>Manage Publication with <em>Later</em> and the date and time.</li>
+        <li>Replicate.</li>
+        <li>Any three: alt text, heading order, link text, keyboard operation, colour contrast, captions or transcripts.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="box teach"><div class="tag">Clean-up and next steps</div>
+    <ul>
+      <li>Unpublish and delete the exercise content you created, or ask the trainer to remove the sandbox folder.</li>
+      <li>Practice: build a second page using a different template and one more Core Component.</li>
+      <li>Take-home challenge: add a Tabs component with three categories (tents, boots, packs) and publish through the workflow.</li>
+      <li>Keep the Quick reference handy.</li>
+    </ul>
+  </div>
+  <div class="box ref"><div class="tag">References <small>Adobe Experience League, public documentation</small></div>
+    <ul>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service" target="_blank" rel="noopener noreferrer">AEM as a Cloud Service documentation home</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/quick-start" target="_blank" rel="noopener noreferrer">Quick Start Guide to Authoring</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<div class="panel" id="ref">
+  <h2>Quick reference</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>I want to…</th><th>Go to…</th></tr></thead>
+    <tbody>
+      <tr><td>Manage pages</td><td>Global navigation, Sites</td></tr>
+      <tr><td>Manage assets</td><td>Global navigation, Assets, Files</td></tr>
+      <tr><td>Manage Content Fragments</td><td>Global navigation, Content Fragments (or Assets, Files)</td></tr>
+      <tr><td>Manage Experience Fragments</td><td>Global navigation, Experience Fragments</td></tr>
+      <tr><td>Templates</td><td>Tools, General, Templates</td></tr>
+      <tr><td>Content Fragment Models</td><td>Tools, General, Content Fragment Models (or the Content Fragments console)</td></tr>
+      <tr><td>Workflow models and instances</td><td>Tools, Workflow</td></tr>
+      <tr><td>Users, groups, permissions</td><td>Tools, Security (administrators)</td></tr>
+      <tr><td>My tasks</td><td>Inbox</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Glossary</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>AEMaaCS</td><td>AEM as a Cloud Service, Adobe-hosted and continuously updated.</td></tr>
+      <tr><td>Author, Preview, Publish</td><td>Tiers for editing, pre-release review and serving visitors.</td></tr>
+      <tr><td>Cloud Manager</td><td>Adobe’s tool for building and deploying code and managing environments.</td></tr>
+      <tr><td>CDN, Dispatcher</td><td>Caching and delivery layers in front of Publish.</td></tr>
+      <tr><td>Core Components</td><td>Adobe’s standard, accessible, reusable components.</td></tr>
+      <tr><td>Editable template, policy</td><td>A page blueprint managed in the template editor, and the rules it applies to components.</td></tr>
+      <tr><td>DAM, rendition</td><td>Digital Asset Management, and a generated version of an asset.</td></tr>
+      <tr><td>Content Fragment</td><td>Structured content created from a model, independent of layout.</td></tr>
+      <tr><td>Experience Fragment</td><td>A reusable group of components with layout.</td></tr>
+      <tr><td>Workflow, work item</td><td>A defined process with steps, and a task assigned to someone.</td></tr>
+      <tr><td>Product profile</td><td>Adobe Admin Console group that grants access to AEM.</td></tr>
+      <tr><td>ACL, ACE</td><td>Access control list and entry: permissions on a path.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>More help</h3>
+  <ul>
+    <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service" target="_blank" rel="noopener noreferrer">AEM as a Cloud Service documentation (Adobe Experience League)</a></li>
+    <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/quick-start" target="_blank" rel="noopener noreferrer">Quick Start Guide to Authoring</a></li>
+  </ul>
+  <footer><p>Guide for the AEM as a Cloud Service Author instance at <code>author-p137117-e1400714.adobeaemcloud.com</code>. Menu names and screens can change as AEM updates, so a label may differ slightly from what you see.</p></footer>
+</div>
+
+</main>
+</div>
+</body>
+</html>
